@@ -1,4 +1,3 @@
-# Plugin Developer Manual
 To create plugins for Brickadia using Brikkit, you must first know JavaScript. If you do not know it already, I suggest starting with Eloquent Javascript, which is, in my opinion, a good book to learn JavaScript from, and free to read online.
 
 ## Creating your first plugin
