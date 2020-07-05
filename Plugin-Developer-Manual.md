@@ -39,3 +39,22 @@ Description: this plugin says "Hello World!" whenever someone says "!hello"
 Release: <LINK TO YOUR RELEASE>
 ```
 Thank you very much for contributing to Brikkit!
+
+### Saving and loading data
+
+There are four main directories in a Brikkit installation: `brickadia`, `plugins`, `conf` and `saved`. Brickadia itself is stored in the first one, whereas plugins are stored in the second. The `conf` directory is used to store configuration files (you can see an example of this in the [autosaver plugin](https://github.com/n42k/brikkit_autosaver). On the other hand, `saved` is used to store data between runs of the game, such as how much money each player has. You are free to use any format you deem appropriate in both cases, such as JSON or sqlite3. If you require higher performance, you can also save data to a proper database, but that will require users to install it in order to use your plugin. Finally, if you wish to be on the official repository, your filenames cannot contain, due to a Windows limitation, the following characters: `\/:*?"<>|`.
+
+### Using third party libraries
+
+If you wish to use third party libraries in your plugins, if you are on Windows, it is extremely highly recommended that you use the Windows Subsystem for Linux to execute the following steps.
+
+Install nodejs and npm: `# apt install nodejs npm`. Move into your plugin directory, and start a npm project there: `$ npm init -y`. Edit the created `package.json` file so that the license is MIT.
+
+I will give an example of using the `is-odd` library. Install the library inside your plugin directory: `$ npm install is-odd --save` Use it in `index.js`:
+```
+const  isOdd  =  require('is-odd');
+console.log(isOdd('3')); // will print true when you start the server
+```
+To test the third party library, simply run the server: `$ ./brikkit`. It should output `true` at the very beginning assuming this is the only plugin you have.
+
+To package this plugin, zip everything in the folder (including `node_modules`) and send it to your friends! Alternatively, to publish it, push the `package.json` and `package-lock.json` files to the git repository, and create a release with the *.zip* file as described at the beginning of this paragraph.
