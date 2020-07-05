@@ -1,4 +1,3 @@
-## Plugin API docs
 ### Events
 There are 3 kinds of events available: chat, join, and leave.
 
